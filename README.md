@@ -1,2 +1,2 @@
-# my-first-project
+# PROG_101_Assignment1_SahrJosephGborie_IDLoading
 My PROG101 practice project
