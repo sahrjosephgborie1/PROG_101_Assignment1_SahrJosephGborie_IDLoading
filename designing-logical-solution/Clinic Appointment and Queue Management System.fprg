@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Clinic Appointment and Queue Management System"/>
+        <attribute name="authors" value="Mariama"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-30 10:39:35 PM"/>
+        <attribute name="created" value="TWFyaWFtYTtNQVJJQU1BOzIwMjYtMTEtMzA7MTA6Mjc6MDEgQU07MjQ1NQ=="/>
+        <attribute name="edited" value="TWFyaWFtYTtNQVJJQU1BOzIwMjYtMTEtMzA7MTA6Mzk6MzUgUE07MTU7MjY0MQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="Choice" type="Integer" array="False" size=""/>
+            <declare name="PatientName" type="String" array="False" size=""/>
+            <declare name="Age" type="Integer" array="False" size=""/>
+            <declare name="Phone" type="Integer" array="False" size=""/>
+            <declare name="Symptoms" type="String" array="False" size=""/>
+            <declare name="QueueNumber" type="Integer" array="False" size=""/>
+            <declare name="IsEmergency" type="String" array="False" size=""/>
+            <declare name="TotalPatients" type="Integer" array="False" size=""/>
+            <declare name="TotalPriority" type="Integer" array="False" size=""/>
+            <declare name="TotalNormal" type="Integer" array="False" size=""/>
+            <declare name="PriorityNumber" type="Integer" array="False" size=""/>
+            <assign variable="Choice" expression="0"/>
+            <assign variable="QueueNumber" expression="0"/>
+            <assign variable="PriorityNumber" expression="0"/>
+            <assign variable="TotalPriority" expression="0"/>
+            <assign variable="TotalNormal" expression="0"/>
+            <declare name="Prescription" type="String" array="False" size=""/>
+            <assign variable="TotalPatients" expression="0"/>
+            <declare name="MedicineGiven" type="String" array="False" size=""/>
+            <declare name="LabResult" type="String" array="False" size=""/>
+            <declare name="PharmacyRecord" type="String" array="False" size=""/>
+            <assign variable="Prescription" expression="&quot;&quot;"/>
+            <assign variable="MedicineGiven" expression="&quot;&quot;"/>
+            <assign variable="LabResult" expression="&quot;&quot;"/>
+            <assign variable="PharmacyRecord" expression="&quot;&quot;"/>
+            <while expression="Choice != 6">
+                <output expression="&quot;Clinic Appointment System&quot;" newline="True"/>
+                <output expression="&quot;1=Register&quot;" newline="True"/>
+                <output expression="&quot;2=View&quot;" newline="True"/>
+                <output expression="&quot;3=Doctor Consultation&quot;" newline="True"/>
+                <output expression="&quot;4=Pharmacy / Laboratory&quot;" newline="True"/>
+                <output expression="&quot;5=Reports&quot;" newline="True"/>
+                <output expression="&quot;6=EXIT&quot;" newline="True"/>
+                <input variable="Choice"/>
+                <if expression="Choice == 1">
+                    <then>
+                        <input variable="PatientName"/>
+                        <input variable="Age"/>
+                        <input variable="Phone"/>
+                        <input variable="Symptoms"/>
+                        <input variable="IsEMergency"/>
+                        <if expression="IsEmergency == &quot;YES&quot; OR Age &gt;= 60">
+                            <then>
+                                <assign variable="TotalPatients" expression="TotalPatients + 1"/>
+                                <assign variable="TotalPriority" expression="TotalPriority + 1"/>
+                                <assign variable="PriorityNumber" expression="PriorityNumber + 1"/>
+                                <output expression="&quot;PRIORITY - See Doctor Now&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <assign variable="TotalPatients" expression="TotalPatients + 1"/>
+                                <assign variable="TotalNormal" expression="TotalNormal + 1"/>
+                                <assign variable="QueueNumber" expression="QueueNumber + 1"/>
+                                <output expression="&quot;Your Queue Number is&quot;" newline="True"/>
+                            </else>
+                        </if>
+                        <output expression="&quot;Patient Saved&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="Choice == 2">
+                            <then>
+                                <output expression="PatientName" newline="True"/>
+                                <output expression="Age" newline="True"/>
+                                <output expression="Phone" newline="True"/>
+                                <output expression="Symptoms" newline="True"/>
+                            </then>
+                            <else/>
+                        </if>
+                        <if expression="Choice == 3">
+                            <then>
+                                <if expression="Symptoms == &quot;Fever&quot;">
+                                    <then>
+                                        <output expression="&quot;Assigned to Dr. Kamara&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="Symptoms == &quot;Injury&quot;">
+                                            <then>
+                                                <output expression="&quot;Assigned to Dr. Sesay&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Assigned to Dr. Gborie&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </then>
+                            <else/>
+                        </if>
+                        <if expression="Choice == 4">
+                            <then>
+                                <output expression="Prescription" newline="True"/>
+                                <input variable="MedicineGiven"/>
+                                <input variable="LabResult"/>
+                                <assign variable="PharmacyRecord" expression="MedicineGiven &amp; &quot;-&quot; &amp; LabResult"/>
+                            </then>
+                            <else/>
+                        </if>
+                        <if expression="Choice == 5">
+                            <then>
+                                <output expression="&quot;Total Patients Today: &quot; &amp; TotalPatients" newline="True"/>
+                                <output expression="&quot;Total Pariority Patients&quot; &amp; TotalPriority" newline="True"/>
+                                <output expression="&quot;Total Normal Pattients: &quot; &amp; TotalNormal" newline="True"/>
+                            </then>
+                            <else/>
+                        </if>
+                        <if expression="Choice != 1 AND Choice != 2 AND Choice != 3 AND Choice != 4 AND Choice !=5 AND Choice != 6">
+                            <then>
+                                <output expression="&quot;Invalid Choice&quot;" newline="True"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </else>
+                </if>
+            </while>
+            <output expression="&quot;System Closed - Thank You&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
